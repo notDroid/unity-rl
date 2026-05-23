@@ -5,6 +5,7 @@ from .walker import create_base_walker_env
 from .walljump import create_base_walljump_env
 from .worm import create_base_worm_env
 from.gridworld import create_base_gridworld_env
+from .floorlava import create_base_floorlava_env, create_curriculum_floorlava_env
 from .env_utils import make_env
 
 env_fn_map = {
@@ -15,6 +16,8 @@ env_fn_map = {
     "WallJump": create_base_walljump_env,
     "Worm": create_base_worm_env,
     "GridWorld": create_base_gridworld_env,
+    "FloorIsLava": create_base_floorlava_env,
+    "FloorIsLavaCurriculum": create_curriculum_floorlava_env,
 }
 
 registered_env_list = list(env_fn_map.keys())
