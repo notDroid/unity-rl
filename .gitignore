@@ -237,4 +237,5 @@ __marimo__/
 
 
 ### Special Inclusions
-!configs/env/
+!configs/env/FloorIsLavaBinary.app/
+/FloorIsLavaBinary.app

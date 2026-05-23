@@ -25,7 +25,7 @@ loss:
 
 trainer:
   params:
-    generations: 1000
+    generations: 10000
     generation_size: 4_000
     slice_len: 64
     n_slices: 1000
