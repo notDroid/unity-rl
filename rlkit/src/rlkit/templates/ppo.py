@@ -45,8 +45,8 @@ class PPOCollectorModule:
             ),
             sampler=SliceSamplerWithoutReplacement(
                 slice_len = self.config.slice_len,
-                shuffle=False, strict_length=False, 
-                end_key=("next", "done"), # Maybe let this be provided
+                shuffle=False, strict_length=False,
+                traj_key=("collector", "traj_ids"),
             ),
             batch_size=self.config.n_slices * self.config.slice_len,
         )

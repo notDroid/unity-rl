@@ -1,0 +1,15 @@
+name: "FloorIsLava"
+env_fn: rlkit.envs.UnityEnv
+
+observation:
+  type: vector
+  # 14 manual obs (position 3, velocity 3, grounded 1, dir-to-goal 3, dist-to-goal 1, next-platform 3)
+  # + ray perception sensor: (2*5+1) rays * (2 tags + 2) values = 44
+  # Expected total: 58 — verify with env.observation_spec after building the Unity binary
+  dim: 58
+action:
+  type: continuous
+  dim: 3
+info:
+  batch_dims: 1
+  n_envs: 1

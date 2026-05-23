@@ -1,0 +1,22 @@
+name: "FloorIsLavaCurriculum"
+env_fn: rlkit.envs.UnityEnv
+
+observation:
+  type: vector
+  # 14 manual obs + ray perception: (2*5+1) rays * (2 tags + 2) values = 44
+  # Expected total: 58 — verify with env.observation_spec after building
+  dim: 58
+action:
+  type: continuous
+  dim: 3
+info:
+  batch_dims: 1
+  n_envs: 1
+
+params:
+  path: null            # set via CLI: env.params.path=/path/to/FloorIsLavaBinary.app
+  # Curriculum settings — tune these based on your reward scale
+  threshold: 2.0        # avg episode reward needed to advance difficulty
+  difficulty_step: 0.1  # increment per advancement (10 steps = full difficulty)
+  window: 50            # episodes to average over
+  verbose: true
